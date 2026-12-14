@@ -3,4 +3,10 @@ export {
   isGuidedAccessEnabledAsync,
   onGuidedAccessStatusChange,
 } from './guidedAccessMode';
-export type { GuidedAccessStatus } from './NativeGuidedAccessMode';
+export { useGuidedAccess } from './useGuidedAccess';
+export type {
+  GuidedAccessEventType,
+  GuidedAccessStatus,
+  GuidedAccessStatusListener,
+  GuidedAccessSubscription,
+} from './types';
