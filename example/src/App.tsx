@@ -1,31 +1,18 @@
-import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import {
-  isGuidedAccessEnabledAsync,
-  onGuidedAccessStatusChange,
-} from 'react-native-guided-access-mode';
+import { useGuidedAccess } from 'react-native-guided-access-mode';
 
 export default function App() {
-  const [enabled, setEnabled] = useState<boolean>(false);
+  const enabled = useGuidedAccess();
 
-  useEffect(() => {
-    isGuidedAccessEnabledAsync()
-      .then(setEnabled)
-      .catch((error) => {
-        console.error('Failed to check Guided Access status:', error);
-      });
-
-    const subscription = onGuidedAccessStatusChange((event) => {
-      setEnabled(event.enabled);
-    });
-
-    return () => subscription.remove();
-  }, []);
+  const label =
+    enabled === null ? 'checking…' : enabled ? 'enabled' : 'disabled';
 
   return (
     <View style={styles.container}>
-      <Text>{`Guided Access is currently ${enabled ? 'enabled' : 'disabled'}`}</Text>
+      <Text accessibilityRole="header" accessibilityLiveRegion="polite">
+        {`Guided Access is currently ${label}`}
+      </Text>
     </View>
   );
 }

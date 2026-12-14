@@ -1,17 +1,33 @@
-import type { EventSubscription } from 'react-native';
-
 import GuidedAccessMode from './NativeGuidedAccessMode';
-import type { GuidedAccessStatus } from './NativeGuidedAccessMode';
+import type {
+  GuidedAccessEventType,
+  GuidedAccessStatusListener,
+  GuidedAccessSubscription,
+} from './types';
 
-type StatusListener = (status: GuidedAccessStatus) => void;
-
+/**
+ * Resolves whether Guided Access (iOS) or App Pinning / lock task mode
+ * (Android) is currently active.
+ *
+ * Rejects (rather than throwing synchronously) if the native module is not
+ * linked, so `.catch()` handles every failure.
+ */
 export function isGuidedAccessEnabledAsync(): Promise<boolean> {
-  return GuidedAccessMode.isGuidedAccessEnabled();
+  try {
+    return GuidedAccessMode.isGuidedAccessEnabled();
+  } catch (error) {
+    return Promise.reject(error);
+  }
 }
 
+/**
+ * Subscribes to Guided Access status changes.
+ *
+ * Events are only emitted on iOS; on Android the listener is never invoked.
+ */
 export function onGuidedAccessStatusChange(
-  listener: StatusListener
-): EventSubscription {
+  listener: GuidedAccessStatusListener
+): GuidedAccessSubscription {
   return GuidedAccessMode.onGuidedAccessStatusChange(listener);
 }
 
@@ -22,9 +38,9 @@ export function onGuidedAccessStatusChange(
  */
 export const guidedAccessEventEmitter = {
   addListener(
-    eventType: 'guidedAccessStatusDidChange',
-    listener: StatusListener
-  ): EventSubscription {
+    eventType: GuidedAccessEventType,
+    listener: GuidedAccessStatusListener
+  ): GuidedAccessSubscription {
     if (eventType !== 'guidedAccessStatusDidChange') {
       throw new Error(`Unsupported event: ${eventType}`);
     }

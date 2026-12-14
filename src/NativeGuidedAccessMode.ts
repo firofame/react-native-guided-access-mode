@@ -4,6 +4,8 @@ import {
   type TurboModule,
 } from 'react-native';
 
+// Codegen requires the event payload type to be declared in the spec file
+// itself, so it is defined here and re-exported through `./types`.
 export interface GuidedAccessStatus {
   enabled: boolean;
 }
