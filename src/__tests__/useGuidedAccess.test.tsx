@@ -108,6 +108,19 @@ describe('useGuidedAccess', () => {
     expect(result.current).toBeNull();
   });
 
+  it('stays null when subscribing throws (native module missing)', async () => {
+    nativeModule.onGuidedAccessStatusChange.mockImplementation(() => {
+      throw new Error('not linked');
+    });
+    nativeModule.isGuidedAccessEnabled.mockRejectedValue(new Error('boom'));
+
+    const { result, unmount } = await renderHook(() => useGuidedAccess());
+
+    expect(result.current).toBeNull();
+    await act(async () => unmount());
+    expect(removeAppState).toHaveBeenCalledTimes(1);
+  });
+
   it('removes all subscriptions on unmount', async () => {
     nativeModule.isGuidedAccessEnabled.mockResolvedValue(false);
     const { unmount } = await renderHook(() => useGuidedAccess());

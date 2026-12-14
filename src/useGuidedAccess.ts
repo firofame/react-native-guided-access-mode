@@ -39,12 +39,19 @@ export function useGuidedAccess(): boolean | null {
       );
     };
 
-    const statusSubscription = onGuidedAccessStatusChange((status) => {
-      generation++;
-      if (mounted) {
-        setEnabled(status.enabled);
-      }
-    });
+    // Subscribing throws synchronously when the native module is missing
+    // (e.g. before a rebuild); degrade like a failed read instead of crashing.
+    let statusSubscription: { remove(): void } | null = null;
+    try {
+      statusSubscription = onGuidedAccessStatusChange((status) => {
+        generation++;
+        if (mounted) {
+          setEnabled(status.enabled);
+        }
+      });
+    } catch {
+      statusSubscription = null;
+    }
 
     const appStateSubscription = AppState.addEventListener(
       'change',
@@ -59,7 +66,7 @@ export function useGuidedAccess(): boolean | null {
 
     return () => {
       mounted = false;
-      statusSubscription.remove();
+      statusSubscription?.remove();
       appStateSubscription.remove();
     };
   }, []);
