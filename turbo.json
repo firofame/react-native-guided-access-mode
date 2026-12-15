@@ -26,11 +26,14 @@
       "env": [
         "RCT_REMOVE_LEGACY_ARCH",
         "RCT_USE_RN_DEP",
-        "RCT_USE_PREBUILT_RNCORE"
+        "RCT_USE_PREBUILT_RNCORE",
+        "XCODE_VERSION"
       ],
       "inputs": [
         "package.json",
         "react-native.config.js",
+        "Gemfile",
+        ".bundle/config",
         "ios/**",
         "!ios/build/**",
         "!ios/Pods/**",
