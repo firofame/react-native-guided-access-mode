@@ -8,16 +8,17 @@
       "inputs": [
         "package.json",
         "react-native.config.js",
-        "nitro.json",
-        "android",
-        "!android/build",
-        "cpp",
+        "android/**",
+        "!android/.gradle/**",
+        "!android/build/**",
+        "!android/app/build/**",
+        "!android/app/.cxx/**",
         "src/**",
-        "example/package.json",
-        "example/android",
-        "!example/android/.gradle",
-        "!example/android/build",
-        "!example/android/app/build"
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/android/**",
+        "!$TURBO_ROOT$/android/build/**",
+        "!$TURBO_ROOT$/android/.cxx/**",
+        "$TURBO_ROOT$/src/**"
       ],
       "outputs": []
     },
@@ -29,15 +30,15 @@
       ],
       "inputs": [
         "package.json",
-        "*.podspec",
-        "nitro.json",
-        "ios",
-        "cpp",
+        "react-native.config.js",
+        "ios/**",
+        "!ios/build/**",
+        "!ios/Pods/**",
         "src/**",
-        "example/package.json",
-        "example/ios",
-        "!example/ios/build",
-        "!example/ios/Pods"
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/*.podspec",
+        "$TURBO_ROOT$/ios/**",
+        "$TURBO_ROOT$/src/**"
       ],
       "outputs": []
     }
