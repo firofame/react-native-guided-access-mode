@@ -34,6 +34,7 @@
         "ios/**",
         "!ios/build/**",
         "!ios/Pods/**",
+        "!ios/.xcode.env.local",
         "src/**",
         "$TURBO_ROOT$/package.json",
         "$TURBO_ROOT$/*.podspec",
