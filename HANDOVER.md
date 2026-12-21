@@ -1,13 +1,8 @@
 # Handover
 
-Published RN library exposing iOS Guided Access / Android App Pinning status.
-
-## Decisions (why)
-
-- Rebuilt with react-native-builder-bob and Turbo Modules.
-- npm releases use trusted publishing and are staged for approval, so no npm token is stored.
-- CI rebuilds native examples only when library code changes, and skips CocoaPods on cached iOS builds, to save minutes.
+What the code can't tell you: options we rejected, and why. The code already shows what we chose.
 
 ## Rejected options
 
-- None recorded yet. Add them here as they come up.
+- An npm token for publishing: trusted publishing is used, with releases staged for approval.
+- Rebuilding the native examples on every CI run: they're rebuilt only when library code changes, and CocoaPods is skipped on cached iOS builds.
